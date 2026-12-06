@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://munyowon11.github.io/sitemap.xml

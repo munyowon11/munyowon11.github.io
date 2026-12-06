@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TREXT — 3D 옥외광고 · 숏폼 · 웹 제작 스튜디오</title>
+<meta name="description" content="TREXT는 3D 옥외광고(FOOH), 숏폼·릴스, 웹/앱·AI 자동화를 기획부터 납품까지 직접 만드는 1인 제작 스튜디오입니다. 범위와 납기를 먼저 확정하고, 중간 시안을 검수받은 뒤 납품합니다. 회원가입 없는 견적.">
+<meta name="author" content="문효원">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://munyowon11.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TREXT">
+<meta property="og:title" content="TREXT — 3D 옥외광고 · 숏폼 · 웹 제작 스튜디오">
+<meta property="og:description" content="건물 외벽에 3D를 얹고, 3초 안에 시선을 잡는 릴스를 만들고, 그 결과를 담는 웹과 자동화까지. 범위·납기 선확정, 중간 시안 검수, 납품 후 30일 A/S.">
+<meta property="og:url" content="https://munyowon11.github.io/">
+<meta property="og:image" content="https://munyowon11.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('trext-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="TREXT 홈">
+      <span class="brand-mark" aria-hidden="true">TR</span>
+      <span class="brand-word">TREXT</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 섹션">
+      <a href="#services">서비스</a>
+      <a href="#work">작업</a>
+      <a href="#principle">원칙</a>
+      <a href="#quote">견적</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="라이트·다크 모드 전환">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.7 5.7l1.5 1.5M16.8 16.8l1.5 1.5M18.3 5.7l-1.5 1.5M7.2 16.8l-1.5 1.5"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg>
+      </button>
+      <a class="btn btn-sm" href="#quote">견적 받기</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>STUDIO TREXT · 경기 안산</p>
+        <h1 class="display reveal" data-delay="1">
+          3D 광고부터 숏폼, 웹까지.<br><span class="muted">한 사람이 끝까지 만듭니다.</span>
+        </h1>
+        <p class="lead reveal" data-delay="2">
+          건물 외벽에 3D를 얹고, 3초 안에 시선을 잡는 릴스를 만들고, 그 결과를 담는 웹과 자동화까지.
+          범위와 납기를 먼저 확정하고, 중간 시안을 검수받은 뒤 납품합니다.
+        </p>
+        <div class="hero-cta reveal" data-delay="3">
+          <a class="btn btn-lg" href="#quote">가입 없이 견적 받기</a>
+          <a class="btn btn-lg btn-ghost" href="#work">작업 보기</a>
+        </div>
+        <dl class="stats reveal" data-delay="4">
+          <div class="stat">
+            <dt>공개한 숏폼·릴스</dt>
+            <dd><span class="num" data-count="20" data-suffix="+">20+</span></dd>
+          </div>
+          <div class="stat">
+            <dt>제작 라인</dt>
+            <dd><span class="num" data-count="3">3</span></dd>
+          </div>
+          <div class="stat">
+            <dt>납품 후 무상 A/S</dt>
+            <dd><span class="num" data-count="30" data-suffix="일">30일</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="2">
+        <div class="hero-stage" id="heroStage">
+          <figure class="phone" data-parallax="0.05">
+            <div class="phone-screen">
+              <img src="assets/ep19.jpg" alt="톡쏘는피클 EP19 생일 역설 숏폼 썸네일" width="1080" height="1920">
+              <span class="phone-badge" aria-hidden="true">Blender · 29.7s</span>
+            </div>
+            <figcaption>EP19 · 생일 역설</figcaption>
+          </figure>
+          <div class="float-card glass" data-parallax="-0.08" aria-hidden="true">
+            <span class="fc-top">P(23명)</span>
+            <span class="fc-num"><span data-count="50.7" data-decimals="1">50.7</span>%</span>
+            <span class="fc-sub">직접 계산한 확률</span>
+          </div>
+          <div class="float-chip glass" data-parallax="0.12" aria-hidden="true">훅 3초 · 자막 44px · −14 LUFS</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ── TRUST ──────────────────────────────────────────── -->
+  <section class="trust-band" aria-label="진행 방식과 보증">
+    <div class="wrap">
+      <ul class="trust">
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.6 9.3 18 20 6.6"/></svg>기획부터 납품까지 단일 담당자</li>
+        <li class="reveal" data-delay="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.6 9.3 18 20 6.6"/></svg>레퍼런스·시안 합의 후 착수</li>
+        <li class="reveal" data-delay="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.6 9.3 18 20 6.6"/></svg>무료 수정 횟수·기간 사전 명시</li>
+        <li class="reveal" data-delay="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.6 9.3 18 20 6.6"/></svg>숨고페이·크몽 안전결제</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ───────────────────────────────────────── -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>서비스</p>
+        <h2 class="h2">세 가지 라인, 같은 기준.</h2>
+        <p class="sec-sub">소재를 모델링하고, 카메라를 설계하고, 렌더링하고, 배포합니다. 중간에서 다른 업체로 넘기지 않습니다.</p>
+      </header>
+
+      <div class="svc-grid">
+        <article class="svc reveal reveal-card tilt" data-delay="1">
+          <div class="svc-head">
+            <span class="svc-idx">01</span>
+            <span class="svc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.6 21 7.4v9.2L12 21.4 3 16.6V7.4Z"/><path d="M3 7.4 12 12l9-4.6M12 12v9.4"/></svg>
+            </span>
+          </div>
+          <h3>3D · FOOH 옥외광고</h3>
+          <p>실사 사진 위에 3D 오브젝트를 얹어, 건물 외벽의 현수막이 실제로 풀려 내려오는 것처럼 만듭니다. 카메라 매칭과 조명·반사, 하늘 투명도까지 Blender로 직접 렌더링합니다.</p>
+          <ul class="chips">
+            <li>실사 합성</li><li>언롤 시뮬레이션</li><li>카메라 매칭</li><li>15초 세로</li>
+          </ul>
+          <dl class="svc-flow">
+            <div><dt>발주 목적</dt><dd>건물·매장 앞에서 지나가는 사람을 멈추게 하기</dd></div>
+            <div><dt>산출물</dt><dd>15초 세로 mp4 · 스토리보드 · 프리뷰 시트</dd></div>
+            <div><dt>활용 채널</dt><dd>인스타 릴스 · 유튜브 쇼츠 · 매장 스크린</dd></div>
+          </dl>
+        </article>
+
+        <article class="svc reveal reveal-card tilt" data-delay="2">
+          <div class="svc-head">
+            <span class="svc-idx">02</span>
+            <span class="svc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.2 18.6h3.6"/><path d="M12 8.2v6.4m-2.4-3.6L12 8.6l2.4 2.4"/></svg>
+            </span>
+          </div>
+          <h3>숏폼 · 릴스</h3>
+          <p>0~3초 훅 설계부터 대본, 3D 인포그래픽, AI 더빙, 자막, 사운드까지. 수학·과학 3D 설명 숏폼 20편을 직접 만들어 게시하며 다듬은 파이프라인으로 진행합니다.</p>
+          <ul class="chips">
+            <li>훅·리텐션 설계</li><li>3D 인포그래픽</li><li>AI 더빙</li><li>1080×1920</li>
+          </ul>
+          <dl class="svc-flow">
+            <div><dt>발주 목적</dt><dd>스크롤을 3초 안에 멈추고 끝까지 보게 하기</dd></div>
+            <div><dt>산출물</dt><dd>20~40초 세로 영상 · 대본 · 자막 · 음원</dd></div>
+            <div><dt>활용 채널</dt><dd>릴스 · 쇼츠 · 틱톡 · 브랜드 채널</dd></div>
+          </dl>
+        </article>
+
+        <article class="svc reveal reveal-card tilt" data-delay="3">
+          <div class="svc-head">
+            <span class="svc-idx">03</span>
+            <span class="svc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2.8" y="4.4" width="18.4" height="13.2" rx="2.4"/><path d="M2.8 8.6h18.4M8 21h8"/></svg>
+            </span>
+          </div>
+          <h3>웹 · 앱 · AI 자동화</h3>
+          <p>반응형 랜딩과 미니앱, 반복 업무를 줄이는 자동화까지. 지금 보고 계신 이 페이지도 빌드 도구 없이 손으로 짜서 GitHub Pages에 올린 결과입니다.</p>
+          <ul class="chips">
+            <li>반응형 웹</li><li>미니앱</li><li>문서 파싱</li><li>업무 자동화</li>
+          </ul>
+          <dl class="svc-flow">
+            <div><dt>발주 목적</dt><dd>문의를 받고, 반복 업무를 줄이고, 결과를 보여주기</dd></div>
+            <div><dt>산출물</dt><dd>반응형 페이지 · 폼 · 미니앱 · 자동화 스크립트</dd></div>
+            <div><dt>활용 채널</dt><dd>웹 · 모바일 브라우저 · 사내 업무</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WORK ───────────────────────────────────────────── -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>작업</p>
+        <h2 class="h2">숫자로 말하는 작업.</h2>
+        <p class="sec-sub">직접 기획하고 직접 렌더링한 결과물입니다. 카드를 눌러 재생과 제작 기준을 확인하세요.</p>
+      </header>
+
+      <div class="seg-wrap reveal">
+        <div class="seg" id="seg" role="tablist" aria-label="작업 종류 필터">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="3d">3D · FOOH</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="shorts">숏폼</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="web">웹 · AI</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+        <button type="button" class="work reveal reveal-card" data-work="ep18" data-cat="3d shorts" data-delay="1">
+          <span class="thumb">
+            <img src="assets/ep18.jpg" alt="" width="1080" height="1920" loading="lazy">
+            <span class="thumb-tag">3D · 29.5초</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.6 18.6 12 8.4 18.4Z"/></svg></span>
+          </span>
+          <span class="work-txt">
+            <span class="work-kicker">Blender · 885프레임</span>
+            <span class="work-title">가장 짧은 길이 0.20초 늦다</span>
+            <span class="work-meta">최속강하곡선 · 우주 여행 3D</span>
+          </span>
+        </button>
+
+        <button type="button" class="work reveal reveal-card" data-work="ep19" data-cat="shorts" data-delay="2">
+          <span class="thumb">
+            <img src="assets/ep19.jpg" alt="" width="1080" height="1920" loading="lazy">
+            <span class="thumb-tag">숏폼 · 29.7초</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.6 18.6 12 8.4 18.4Z"/></svg></span>
+          </span>
+          <span class="work-txt">
+            <span class="work-kicker">13컷 · 891프레임</span>
+            <span class="work-title">23명만 모여도 생일이 겹칠 확률 50.7%</span>
+            <span class="work-meta">생일 역설 · 확률 직접 계산</span>
+          </span>
+        </button>
+
+        <button type="button" class="work reveal reveal-card" data-work="ep17" data-cat="shorts" data-delay="3">
+          <span class="thumb">
+            <img src="assets/ep17.jpg" alt="" width="1080" height="1920" loading="lazy">
+            <span class="thumb-tag">숏폼 · 32.3초</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.6 18.6 12 8.4 18.4Z"/></svg></span>
+          </span>
+          <span class="work-txt">
+            <span class="work-kicker">15샷 · 수식 3장면</span>
+            <span class="work-title">물이 언제 무너지는지</span>
+            <span class="work-meta">나비에-스토크스 · 난류 해설</span>
+          </span>
+        </button>
+
+        <button type="button" class="work reveal reveal-card" data-work="delivery" data-cat="3d shorts" data-delay="1">
+          <span class="thumb">
+            <img src="assets/delivery.jpg" alt="" width="1080" height="1920" loading="lazy">
+            <span class="thumb-tag">3D 모션</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.6 18.6 12 8.4 18.4Z"/></svg></span>
+          </span>
+          <span class="work-txt">
+            <span class="work-kicker">3D 라이더 · 모션 타이포</span>
+            <span class="work-title">무료배달이 진짜 공짜가 아닌 이유</span>
+            <span class="work-meta">3D 설명형 숏폼</span>
+          </span>
+        </button>
+
+        <button type="button" class="work reveal reveal-card" data-work="banner" data-cat="3d" data-delay="2">
+          <span class="thumb thumb-art">
+            <span class="art-banner" aria-hidden="true">
+              <span class="art-wall"></span>
+              <span class="art-sheet"><span></span></span>
+            </span>
+            <span class="thumb-tag">3D · FOOH</span>
+          </span>
+          <span class="work-txt">
+            <span class="work-kicker">프리뷰 v20 · 실사 합성</span>
+            <span class="work-title">외벽 현수막 언롤 3D</span>
+            <span class="work-meta">고객사 비공개</span>
+          </span>
+        </button>
+
+        <button type="button" class="work reveal reveal-card" data-work="site" data-cat="web" data-delay="3">
+          <span class="thumb thumb-art">
+            <span class="art-web" aria-hidden="true">
+              <span class="aw-bar"><i></i><i></i><i></i></span>
+              <span class="aw-line w1"></span>
+              <span class="aw-line w2"></span>
+              <span class="aw-card"></span>
+              <span class="aw-card"></span>
+            </span>
+            <span class="thumb-tag">웹 · 반응형</span>
+          </span>
+          <span class="work-txt">
+            <span class="work-kicker">HTML · CSS · JS</span>
+            <span class="work-title">TREXT 웹사이트</span>
+            <span class="work-meta">지금 보고 계신 이 페이지</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRINCIPLE ──────────────────────────────────────── -->
+  <section class="section" id="principle">
+    <div class="wrap">
+      <div class="pr-grid">
+        <div class="pr-left reveal">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>작업 원칙</p>
+          <h2 class="h2">되는 일만 약속합니다.</h2>
+          <p class="sec-sub">외주에서 가장 자주 깨지는 건 실력이 아니라 약속입니다. TREXT는 세 가지를 문서로 못 박고 시작합니다.</p>
+        </div>
+        <ol class="pr-list">
+          <li class="pr reveal" data-delay="1">
+            <span class="pr-idx">01</span>
+            <div>
+              <h3>범위와 납기를 먼저 확정</h3>
+              <p>산출물·수정 횟수·납기일을 시작 전에 문서로 정리하고 그대로 지킵니다. 범위 밖 요청은 별도 견적으로만 진행합니다.</p>
+            </div>
+          </li>
+          <li class="pr reveal" data-delay="2">
+            <span class="pr-idx">02</span>
+            <div>
+              <h3>중간 시안 사전 검수</h3>
+              <p>완성본을 한 번에 던지지 않습니다. 1차 결과를 먼저 보여드리고, 고친 뒤에 완성합니다.</p>
+            </div>
+          </li>
+          <li class="pr reveal" data-delay="3">
+            <span class="pr-idx">03</span>
+            <div>
+              <h3>납품 후 30일 A/S</h3>
+              <p>납품본의 오류 수정과 사소한 수정은 30일 동안 무상으로 처리합니다. 원본 파일도 함께 드립니다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <ol class="steps reveal" data-delay="2">
+        <li><span class="step-n">1</span><strong>문의</strong><span>메일·숨고·크몽 어디로든</span></li>
+        <li><span class="step-n">2</span><strong>범위 확정</strong><span>무료 · 1회 견적서</span></li>
+        <li><span class="step-n">3</span><strong>제작·검수</strong><span>중간 시안 확인</span></li>
+        <li><span class="step-n">4</span><strong>납품</strong><span>원본 전달 · 30일 A/S</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── QUOTE ──────────────────────────────────────────── -->
+  <section class="section" id="quote">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>견적</p>
+        <h2 class="h2">가입 없는 견적.</h2>
+        <p class="sec-sub">회원가입도, 앱 설치도 없습니다. 필요한 것만 적어 보내주시면 범위와 금액을 정리해 메일로 답장드립니다.</p>
+      </header>
+
+      <div class="quote-grid">
+        <form class="quote-form reveal" id="quoteForm" novalidate>
+          <fieldset class="field">
+            <legend>무엇을 만들까요</legend>
+            <div class="pills" role="group" aria-label="작업 종류" id="kindPills">
+              <button type="button" class="pill" aria-pressed="true" data-kind="3D · FOOH 옥외광고">3D · FOOH</button>
+              <button type="button" class="pill" aria-pressed="false" data-kind="숏폼 · 릴스">숏폼 · 릴스</button>
+              <button type="button" class="pill" aria-pressed="false" data-kind="웹 · 앱 · AI 자동화">웹 · AI</button>
+              <button type="button" class="pill" aria-pressed="false" data-kind="그 외 (상담)">그 외</button>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <label class="field">
+              <span>이름 또는 상호</span>
+              <input type="text" name="name" id="fName" autocomplete="name" placeholder="홍길동 / 스튜디오 이름">
+            </label>
+            <label class="field">
+              <span>회신받을 이메일 <b aria-hidden="true">*</b></span>
+              <input type="email" name="email" id="fEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>원하는 결과물</span>
+            <textarea name="brief" id="fBrief" rows="4" placeholder="예) 매장 건물 외벽에 걸 현수막이 3D로 풀려 내려오는 15초 세로 영상. 납품은 mp4, 자막 없음."></textarea>
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>희망 납기</span>
+              <input type="date" name="due" id="fDue">
+            </label>
+            <label class="field">
+              <span>예산 (선택)</span>
+              <select name="budget" id="fBudget">
+                <option value="미정">미정 · 상담 후 결정</option>
+                <option value="10만 원 이하">10만 원 이하</option>
+                <option value="10~30만 원">10~30만 원</option>
+                <option value="30~100만 원">30~100만 원</option>
+                <option value="100만 원 이상">100만 원 이상</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>참고 링크 (선택)</span>
+            <input type="url" name="ref" id="fRef" inputmode="url" placeholder="레퍼런스 영상·이미지 주소">
+          </label>
+
+          <p class="form-err" id="formErr" role="alert" hidden>회신받을 이메일을 확인해 주세요.</p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-lg" id="sendBtn">메일로 견적 요청</button>
+            <button type="button" class="btn btn-lg btn-ghost" id="copyBtn">내용 복사</button>
+          </div>
+          <p class="form-note">보내기 버튼은 메일 앱을 엽니다. 메일 앱이 없다면 <a href="mailto:trext.official@gmail.com">trext.official@gmail.com</a>으로 바로 보내주세요.</p>
+        </form>
+
+        <aside class="quote-side reveal" data-delay="2">
+          <div class="preview glass-card">
+            <p class="pv-label">보낼 내용 미리보기</p>
+            <p class="pv-title" id="pvTitle">3D · FOOH 옥외광고</p>
+            <dl class="pv-list">
+              <div><dt>이름</dt><dd id="pvName">—</dd></div>
+              <div><dt>이메일</dt><dd id="pvEmail">—</dd></div>
+              <div><dt>납기</dt><dd id="pvDue">—</dd></div>
+              <div><dt>예산</dt><dd id="pvBudget">미정</dd></div>
+            </dl>
+            <p class="pv-brief" id="pvBrief">원하는 결과물을 적어주시면 여기에 정리됩니다.</p>
+          </div>
+          <div class="side-note">
+            <h3>바로 연락해도 됩니다</h3>
+            <a class="contact-mail" href="mailto:trext.official@gmail.com">trext.official@gmail.com</a>
+            <p>숨고·크몽에서 견적 요청을 보내셔도 같은 메일로 회신드립니다.</p>
+            <p class="pay-note">결제는 숨고페이·크몽 안전결제 또는 계좌이체로 진행합니다.<br>법인 전환 전 단계라 세금계산서 발행은 어렵습니다.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────── -->
+  <section class="section section-tight" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>연락</p>
+          <h2 class="h2">만들 것이 정해졌다면,<br>바로 시작하면 됩니다.</h2>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:trext.official@gmail.com"><span>이메일</span><strong>trext.official@gmail.com</strong></a>
+          <a href="https://kmong.com/@TREXT" target="_blank" rel="noopener"><span>크몽</span><strong>kmong.com/@TREXT</strong></a>
+          <a href="https://soomgo.com" target="_blank" rel="noopener"><span>숨고</span><strong>TREXT 고수 프로필</strong></a>
+          <a href="https://www.instagram.com/trext_official/" target="_blank" rel="noopener"><span>인스타그램</span><strong>@trext_official</strong></a>
+          <a href="https://blog.naver.com/trext_official" target="_blank" rel="noopener"><span>네이버 블로그</span><strong>blog.naver.com/trext_official</strong></a>
+          <a href="https://www.youtube.com/@tokpickle" target="_blank" rel="noopener"><span>톡쏘는피클</span><strong>youtube.com/@tokpickle</strong></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-word">TREXT</span>
+      <p>3D 옥외광고 · 숏폼 · 웹 제작 스튜디오<br>대표 문효원 · 경기 안산시 상록구</p>
+    </div>
+    <div class="footer-meta">
+      <p>사이트에 적힌 수치와 링크는 실제 작업 기준입니다.<br>고객사 요청이 있는 작업은 이름과 완성본을 공개하지 않습니다.</p>
+      <p class="copy">© 2026 TREXT. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── SHEET ──────────────────────────────────────────── -->
+<div class="sheet-root" id="sheetRoot" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" id="sheetGrab" aria-hidden="true"><span></span></div>
+    <button class="sheet-x" type="button" id="sheetClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 6.6l10.8 10.8M17.4 6.6 6.6 17.4"/></svg>
+    </button>
+    <div class="sheet-scroll" id="sheetBody"></div>
+  </div>
+</div>
+
+<noscript><div class="wrap noscript">이 페이지의 카드 전환·견적 미리보기는 JavaScript로 동작합니다. 문의는 trext.official@gmail.com으로 보내주세요.</div></noscript>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -202,44 +202,44 @@
   /* ── 작업 상세 시트 ───────────────────────────────────────────────── */
   var WORKS = {
     ep18: {
-      title: '가장 짧은 길이 0.20초 늦다 · 최속강하곡선',
-      tags: ['3D', '숏폼', 'Blender', '29.5초'],
+      title: '제일 짧은 길로 갔는데 0.2초 늦었습니다',
+      tags: ['3D', '숏폼', '29.5초'],
       yt: 'W-0QrmwNNOU', poster: 'assets/ep18-v.jpg',
-      desc: '브라운 운동을 닮은 곡선을 4층 별빛 패럴랙스와 3중 성운, 발광 레일 위에 얹어 29.5초 우주 여행으로 만들었습니다. 885프레임을 Blender EEVEE로 렌더링하고, 브랜드 3D 필름에서 쓰는 카메라 이동과 깊이 설계를 축소 적용했습니다. 더빙은 13문장, 음량은 −14.6 LUFS로 맞췄습니다.',
-      facts: [['러닝타임', '29.5초'], ['렌더', '885프레임'], ['카메라', '4층 패럴랠스'], ['음량', '−14.6 LUFS']]
+      desc: '공을 굴리면 곧은 길보다 휘어진 길이 먼저 도착합니다. 말로 하면 안 믿으실 것 같아서 두 길을 우주에 나란히 놓고 같이 굴렸습니다. 별을 여러 겹으로 깔아서 카메라가 움직일 때 깊이가 보이게 했습니다.',
+      facts: [['길이', '29.5초'], ['만든 것', '대본, 3D, 편집']]
     },
     ep19: {
       title: '23명만 모여도 생일이 겹칠 확률 50.7%',
-      tags: ['숏폼', '확률 계산', '13컷', '29.7초'],
+      tags: ['숏폼', '확률', '29.7초'],
       yt: 'yQJY3Dn634c', poster: 'assets/hero-ep19.jpg',
-      desc: '확률을 대충 부르지 않고 직접 계산했습니다. P(23)=50.7297%, 미국 월별 출생 분포로 다시 돌려도 50.7586%였습니다. 첫 1초에 숫자를 던지고 결론을 먼저 보여준 뒤 이유를 13컷으로 풀었습니다. 자막·더빙·효과음은 프레임 단위로 맞췄습니다.',
-      facts: [['러닝타임', '29.7초'], ['구성', '13컷 · 891프레임'], ['계산값', 'P(23) = 50.7297%'], ['자막', '44px 고정']]
+      desc: '숫자를 어디서 가져오지 않고 직접 계산했습니다. 달마다 태어나는 사람 수가 다르니까 실제 출생 자료로도 다시 돌려 봤는데 거의 같게 나왔습니다. 숫자를 먼저 보여드리고 이유는 뒤에서 풀었습니다.',
+      facts: [['길이', '29.7초'], ['계산한 값', '50.7297%']]
     },
     ep17: {
-      title: '물이 언제 무너지는지 · 나비에-스토크스',
-      tags: ['숏폼', '과학 해설', '15샷', '32.3초'],
+      title: '잔잔하던 물이 갑자기 흐트러지는 이유',
+      tags: ['숏폼', '과학', '32.3초'],
       yt: 'KBz5MgzmXdc', poster: 'assets/ep17-v.jpg',
-      desc: '난류를 설명하는 방정식을 수식 카드 3장과 15개 샷으로 쪼개 32.3초에 담았습니다. 44px 자막, −14.3 LUFS, 화면에 쓰인 에셋은 자체 제작과 CC0만 사용해 라이선스 위험이 없습니다.',
-      facts: [['러닝타임', '32.3초'], ['구성', '15샷'], ['자막', '44px'], ['음량', '−14.3 LUFS']]
+      desc: '어려운 방정식이 나오는 주제라 수식은 세 장면만 넣고 나머지는 물이 움직이는 그림으로 보여드렸습니다. 직접 만든 소재와 누구나 써도 되는 소재만 썼습니다.',
+      facts: [['길이', '32.3초'], ['수식', '세 장면']]
     },
     delivery: {
       title: '무료배달이 진짜 공짜가 아닌 이유',
-      tags: ['3D 모션', '숏폼', '자체 모델링'],
+      tags: ['3D', '숏폼'],
       yt: '0oAdE3h3r_k', poster: 'assets/delivery-v.jpg',
-      desc: '3D 라이더와 모션 타이포로 풀어낸 3D 설명형 숏폼입니다. 눈에 보이는 그래픽을 직접 모델링·렌더링해 라이선스 걱정 없이 쓸 수 있는 소재로 구성했습니다. 광고·안내 영상에 같은 방식을 그대로 적용할 수 있습니다.',
-      facts: [['포맷', '1080×1920'], ['소재', '자체 3D 모델링'], ['구성', '3D 라이더 · 타이포'], ['용도', '브랜드 설명·광고']]
+      desc: '배달비가 메뉴값으로 옮겨 간다는 이야기입니다. 말로 하면 길어서 오토바이, 가게, 저울을 3D로 만들어 놓고 돈이 어디로 가는지 보여드렸습니다. 어려운 제도나 요금 설명이 필요하시면 이런 식으로 만들 수 있습니다.',
+      facts: [['크기', '세로 1080×1920'], ['소재', '3D로 직접 만듦']]
     },
     banner: {
-      title: '외벽 현수막 언롤 3D',
-      tags: ['3D', 'FOOH', '실사 합성', '고객사 비공개'],
-      desc: '실제 건물 외벽 사진 위에 3D 현수막이 원통형으로 말려 있다가 아래로 풀려 내려오는 장면을 합성했습니다. 프리뷰 v20까지 반복하며 카메라 각도, 하늘의 반투명 처리, 스포트라이트 이동을 맞췄습니다. 고객사 요청으로 브랜드와 완성본은 이름을 밝히지 않습니다.',
-      facts: [['포맷', '15초 세로'], ['방식', '실사 합성 · 언롤'], ['반복', '프리뷰 v20'], ['공개', '고객사 비공개']]
+      title: '건물 외벽에서 풀려 내려오는 현수막',
+      tags: ['3D 옥외광고', '사진 합성'],
+      desc: '실제 건물 사진 위에, 말려 있던 현수막이 아래로 풀려 내려오는 장면을 얹었습니다. 시안을 스무 번째까지 고치면서 각도와 하늘, 조명을 맞췄습니다. 의뢰하신 분 요청으로 이름과 완성본은 밝히지 않습니다.',
+      facts: [['방식', '건물 사진에 합성'], ['시안', '20번째까지']]
     },
     site: {
-      title: 'TREXT 웹사이트 — 지금 보고 계신 페이지',
-      tags: ['웹', '반응형', 'HTML/CSS/JS', 'GitHub Pages'],
-      desc: '빌드 도구 없이 직접 작성했습니다. iOS 시트 트랜지션, 스크롤 리빌, 스프링 이징, 세그먼트 인디케이터를 외부 라이브러리 없이 구현했고 prefers-reduced-motion과 키보드 탐색을 지원합니다. GitHub Pages에 정적으로 배포되어 서버 비용이 들지 않습니다.',
-      facts: [['제작', 'HTML · CSS · JS'], ['배포', 'GitHub Pages'], ['접근성', 'reduced-motion 대응'], ['라이브러리', '외부 0개']]
+      title: '지금 보고 계신 이 사이트',
+      tags: ['웹', '홈페이지'],
+      desc: '남이 만든 부품을 쓰지 않고 만들어서 바깥 서비스가 바뀌어도 깨지지 않습니다. 메일 앱이 없는 분은 견적 내용을 복사해서 보내실 수 있습니다. 서버비는 들지 않습니다.',
+      facts: [['화면', '휴대폰, 태블릿, 컴퓨터'], ['서버비', '없음']]
     }
   };
 
@@ -274,7 +274,7 @@
       if (d.yt) {
         html += '<a class="btn" href="https://www.youtube.com/shorts/' + d.yt + '" target="_blank" rel="noopener">유튜브에서 보기</a>';
       }
-      html += '<a class="btn btn-ghost" href="#quote" data-close>같은 방식으로 견적 받기</a>';
+      html += '<a class="btn btn-ghost" href="#quote" data-close>이런 작업 견적 받기</a>';
       html += '</div>';
       body.innerHTML = html;
       body.scrollTop = 0;
@@ -380,7 +380,7 @@
     if (!form) return;
     var kindWrap = $('#kindPills');
     var pills = $$('.pill', kindWrap);
-    var kind = pills.length ? pills[0].dataset.kind : '3D · FOOH 옥외광고';
+    var kind = pills.length ? pills[0].dataset.kind : '웹, 앱, 업무 자동화';
     var fName = $('#fName'), fEmail = $('#fEmail'), fBrief = $('#fBrief'),
         fDue = $('#fDue'), fBudget = $('#fBudget'), fRef = $('#fRef');
     var err = $('#formErr');
@@ -399,7 +399,7 @@
       pvEmail.textContent = fEmail.value.trim() || '—';
       pvDue.textContent = fmtDate(fDue.value);
       pvBudget.textContent = fBudget.value;
-      pvBrief.textContent = fBrief.value.trim() || '원하는 결과물을 적어주시면 여기에 정리됩니다.';
+      pvBrief.textContent = fBrief.value.trim() || '필요하신 걸 적으시면 여기에 보입니다.';
     }
     pills.forEach(function (p) {
       p.addEventListener('click', function () {
@@ -420,11 +420,11 @@
         '작업 종류: ' + kind,
         '이름/상호: ' + (fName.value.trim() || '(미기재)'),
         '회신 이메일: ' + fEmail.value.trim(),
-        '희망 납기: ' + (fDue.value || '미정'),
+        '언제까지: ' + (fDue.value || '미정'),
         '예산: ' + fBudget.value
       ];
       if (fRef.value.trim()) lines.push('참고 링크: ' + fRef.value.trim());
-      lines.push('', '[원하는 결과물]', fBrief.value.trim() || '(미기재)');
+      lines.push('', '[필요하신 것]', fBrief.value.trim() || '(미기재)');
       return lines.join('\n');
     }
     function validate() {
@@ -437,7 +437,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) return;
-      var subject = '[TREXT 견적] ' + kind + ' — ' + (fName.value.trim() || '문의');
+      var subject = '[TREXT 견적] ' + kind + ', ' + (fName.value.trim() || '문의');
       window.location.href = 'mailto:trext.official@gmail.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
     });

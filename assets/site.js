@@ -1,7 +1,7 @@
 /* ==========================================================================
    TREXT — site.js
-   외부 라이브러리 없이: 리빌, 카운트업, 패럴랙스, 스프링 틸트,
-   세그먼트 인디케이터, iOS 시트(드래그 닫기), 무가입 견적 폼.
+   외부 라이브러리 없이: 테마, 스크롤 진행도·내비, 리빌, 패럴랙스, 스프링 틸트,
+   세그먼트 필터, iOS 시트, 간편 문의 폼(메일 프리필·복사).
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,6 +10,31 @@
   var root = document.documentElement;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var EMAIL = 'trext.official@gmail.com';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function copyText(text) {
+    return new Promise(function (resolve, reject) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(resolve, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) resolve(); else reject(new Error('copy failed'));
+        } catch (e) { reject(e); }
+      }
+    });
+  }
 
   /* ── 테마 ─────────────────────────────────────────────────────────── */
   (function theme() {
@@ -39,11 +64,30 @@
       var h = document.documentElement.scrollHeight - window.innerHeight;
       if (bar) bar.style.width = (h > 0 ? Math.min(1, y / h) * 100 : 0) + '%';
       if (nav) nav.classList.toggle('is-scrolled', y > 12);
+      if (y < 140) {
+        $$('.nav-links a.is-active').forEach(function (a) { a.classList.remove('is-active'); });
+      }
     }
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
     update();
+  })();
+
+  /* ── 스크롤스파이 ─────────────────────────────────────────────────── */
+  (function scrollSpy() {
+    var links = $$('.nav-links a[data-spy]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('is-active', a.dataset.spy === e.target.id); });
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    ['about', 'work', 'process', 'contact'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
   })();
 
   /* ── 리빌 ─────────────────────────────────────────────────────────── */
@@ -68,38 +112,6 @@
     items.forEach(function (el) { io.observe(el); });
   })();
 
-  /* ── 카운트업 ─────────────────────────────────────────────────────── */
-  (function countUp() {
-    var nums = $$('[data-count]');
-    if (!nums.length) return;
-    function paint(el, value) {
-      var dec = parseInt(el.dataset.decimals || '0', 10);
-      var suffix = el.dataset.suffix || '';
-      el.textContent = value.toFixed(dec) + suffix;
-    }
-    nums.forEach(function (el) { el._target = parseFloat(el.dataset.count); });
-    if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting || e.target._done) return;
-        var el = e.target, target = el._target, start = null, dur = 1300;
-        el._done = true;
-        paint(el, 0);
-        function step(ts) {
-          if (start === null) start = ts;
-          var p = Math.min(1, (ts - start) / dur);
-          var eased = 1 - Math.pow(1 - p, 4);
-          paint(el, target * eased);
-          if (p < 1) requestAnimationFrame(step);
-          else paint(el, target);
-        }
-        requestAnimationFrame(step);
-        io.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (el) { io.observe(el); });
-  })();
-
   /* ── 패럴랙스 ─────────────────────────────────────────────────────── */
   (function parallax() {
     var layers = $$('[data-parallax]');
@@ -110,7 +122,7 @@
       var vh = window.innerHeight;
       layers.forEach(function (el) {
         var r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
+        if (r.bottom < -240 || r.top > vh + 240) return;
         var f = parseFloat(el.dataset.parallax) || 0;
         var delta = (r.top + r.height / 2) - vh / 2;
         var y = -delta * f;
@@ -128,7 +140,7 @@
     if (reduceMotion.matches) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     $$('.tilt, #heroStage').forEach(function (el) {
-      var strength = el.id === 'heroStage' ? 3.2 : 4.2;
+      var strength = el.id === 'heroStage' ? 2.6 : 3.6;
       var rect = null;
       function enter() { rect = el.getBoundingClientRect(); el.classList.add('tilting'); }
       function move(e) {
@@ -137,7 +149,7 @@
         var py = (e.clientY - rect.top) / rect.height - 0.5;
         var rx = (-py * strength).toFixed(2);
         var ry = (px * strength).toFixed(2);
-        el.style.transform = 'perspective(1000px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(0)';
+        el.style.transform = 'perspective(1100px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(0)';
       }
       function leave() {
         el.classList.remove('tilting');
@@ -150,19 +162,32 @@
     });
   })();
 
-  /* ── 세그먼트 컨트롤 ──────────────────────────────────────────────── */
+  /* ── 세그먼트 필터 ────────────────────────────────────────────────── */
   (function segmented() {
     var seg = $('#seg');
     if (!seg) return;
     var ind = $('.seg-ind', seg);
     var btns = $$('button', seg);
     var active = btns[0];
+    var cards = $$('#workGrid .work');
     function place(btn, animate) {
       if (!ind) return;
       if (!animate) ind.style.transition = 'none';
       ind.style.width = btn.offsetWidth + 'px';
       ind.style.transform = 'translate3d(' + btn.offsetLeft + 'px,0,0)';
       if (!animate) requestAnimationFrame(function () { ind.style.transition = ''; });
+    }
+    function filter(cat) {
+      cards.forEach(function (card) {
+        var cats = (card.dataset.cat || '').split(' ');
+        var show = cat === 'all' || cats.indexOf(cat) !== -1;
+        if (show) {
+          card.classList.remove('is-hidden');
+          card.classList.add('in');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
     }
     function select(btn) {
       active = btn;
@@ -179,20 +204,6 @@
         if (n) { e.preventDefault(); n.focus(); select(n); }
       });
     });
-
-    var cards = $$('#workGrid .work');
-    function filter(cat) {
-      cards.forEach(function (card) {
-        var cats = (card.dataset.cat || '').split(' ');
-        var show = cat === 'all' || cats.indexOf(cat) !== -1;
-        if (show) {
-          card.classList.remove('is-hidden');
-          card.classList.add('in');
-        } else {
-          card.classList.add('is-hidden');
-        }
-      });
-    }
     function init() { place(active, false); filter('all'); }
     init();
     window.addEventListener('resize', function () { place(active, false); });
@@ -201,45 +212,46 @@
 
   /* ── 작업 상세 시트 ───────────────────────────────────────────────── */
   var WORKS = {
-    ep18: {
-      title: '가장 짧은 길이 0.20초 늦다 · 최속강하곡선',
-      tags: ['3D', '숏폼', 'Blender', '29.5초'],
-      yt: 'W-0QrmwNNOU', poster: 'assets/ep18-v.jpg',
-      desc: '브라운 운동을 닮은 곡선을 4층 별빛 패럴랙스와 3중 성운, 발광 레일 위에 얹어 29.5초 우주 여행으로 만들었습니다. 885프레임을 Blender EEVEE로 렌더링하고, 브랜드 3D 필름에서 쓰는 카메라 이동과 깊이 설계를 축소 적용했습니다. 더빙은 13문장, 음량은 −14.6 LUFS로 맞췄습니다.',
-      facts: [['러닝타임', '29.5초'], ['렌더', '885프레임'], ['카메라', '4층 패럴랠스'], ['음량', '−14.6 LUFS']]
+    capstone: {
+      title: '대학 캡스톤 광고 — 3D 옥외광고 아웃소싱',
+      tags: ['Blender', '3D 옥외광고', '대학 캡스톤 광고'],
+      media: { src: 'assets/work-capstone-3d.jpg', alt: '건물 외벽에 3D 포스터가 펼쳐진 3D 옥외광고 스틸' },
+      more: [{ src: 'assets/work-capstone-3d-b.jpg', alt: '건물 외벽 3D 광고의 다른 컷' }],
+      desc: '대학 캡스톤 광고 의뢰로 진행한 Blender 3D 아웃소싱 제작입니다. 컨셉 정리부터 모델링, 라이팅, 렌더링, 최종 광고 컷 납품까지 직접 맡았습니다. 실제 건물 외벽 사진 위에 포스터형 3D 오브젝트가 펼쳐지는 장면을 합성해, 지나가는 사람의 시선을 끄는 옥외광고 연출로 완성했습니다. 고객사와 문구는 공개하지 않으며, 이미지는 문구만 블러 처리한 스틸입니다.',
+      facts: [['역할', '3D 제작 아웃소싱'], ['도구', 'Blender'], ['범위', '컨셉 → 모델링 → 라이팅 → 렌더링 → 광고 컷'], ['공개', '문구 블러 처리']]
     },
-    ep19: {
-      title: '23명만 모여도 생일이 겹칠 확률 50.7%',
-      tags: ['숏폼', '확률 계산', '13컷', '29.7초'],
-      yt: 'yQJY3Dn634c', poster: 'assets/hero-ep19.jpg',
-      desc: '확률을 대충 부르지 않고 직접 계산했습니다. P(23)=50.7297%, 미국 월별 출생 분포로 다시 돌려도 50.7586%였습니다. 첫 1초에 숫자를 던지고 결론을 먼저 보여준 뒤 이유를 13컷으로 풀었습니다. 자막·더빙·효과음은 프레임 단위로 맞췄습니다.',
-      facts: [['러닝타임', '29.7초'], ['구성', '13컷 · 891프레임'], ['계산값', 'P(23) = 50.7297%'], ['자막', '44px 고정']]
+    aura: {
+      title: 'AURA — 3D 제품 광고 콘셉트',
+      tags: ['Blender', '제품 시각화', '렌더 · 자막 · 사운드'],
+      media: { src: 'assets/work-aura.jpg', alt: '블렌더로 렌더링한 유리병 제품 컷' },
+      desc: '자체 기획한 3D 제품 광고 콘셉트입니다. 유리병의 굴절과 액체의 반사, 라벨까지 블렌더로 모델링·렌더링하고 자막과 사운드 디자인을 얹었습니다. 제품 사진 한 장 없이 렌더만으로 광고 컷을 만드는 과정을 담았습니다.',
+      facts: [['역할', '기획 · 모델링 · 렌더링'], ['도구', 'Blender'], ['구성', '제품 컷 · 자막 · 사운드'], ['방식', '자체 기획 콘셉트']]
     },
-    ep17: {
-      title: '물이 언제 무너지는지 · 나비에-스토크스',
-      tags: ['숏폼', '과학 해설', '15샷', '32.3초'],
-      yt: 'KBz5MgzmXdc', poster: 'assets/ep17-v.jpg',
-      desc: '난류를 설명하는 방정식을 수식 카드 3장과 15개 샷으로 쪼개 32.3초에 담았습니다. 44px 자막, −14.3 LUFS, 화면에 쓰인 에셋은 자체 제작과 CC0만 사용해 라이선스 위험이 없습니다.',
-      facts: [['러닝타임', '32.3초'], ['구성', '15샷'], ['자막', '44px'], ['음량', '−14.3 LUFS']]
+    money: {
+      title: '구독 누수 계산기 — 앱인토스 미니앱',
+      tags: ['앱인토스 미니앱', 'LLM 활용 구현', '3탭'],
+      media: { src: 'assets/work-money-check.png', alt: '구독 누수 계산기 화면 — 한 번에 한 항목씩 묻는 카드', portrait: true },
+      more: [{ src: 'assets/work-money-check-result.png', alt: '구독 누수 계산기 결과 화면', portrait: true }],
+      desc: '로그인도 개인정보 수집도 없이, 한 번에 한 항목씩 묻는 카드로 구독 새는 돈을 정리하는 30초 체크입니다. OTT·음악·멤버십 9종을 "자주 씀 / 가끔 씀 / 거의 안 씀"으로 고르면 월 누수액을 계산합니다. 0% 할부 vs 즉시할인 비교, 시간당 진짜 몸값 계산 탭도 함께 담았습니다.',
+      facts: [['플랫폼', '앱인토스 미니앱'], ['구성', '3탭 · 한 번에 한 항목'], ['원칙', '로그인·개인정보 수집 없음'], ['저장', '입력값은 기기에만 저장']]
     },
-    delivery: {
-      title: '무료배달이 진짜 공짜가 아닌 이유',
-      tags: ['3D 모션', '숏폼', '자체 모델링'],
-      yt: '0oAdE3h3r_k', poster: 'assets/delivery-v.jpg',
-      desc: '3D 라이더와 모션 타이포로 풀어낸 3D 설명형 숏폼입니다. 눈에 보이는 그래픽을 직접 모델링·렌더링해 라이선스 걱정 없이 쓸 수 있는 소재로 구성했습니다. 광고·안내 영상에 같은 방식을 그대로 적용할 수 있습니다.',
-      facts: [['포맷', '1080×1920'], ['소재', '자체 3D 모델링'], ['구성', '3D 라이더 · 타이포'], ['용도', '브랜드 설명·광고']]
+    trust: {
+      title: '무가입 견적 · 계약 링크 (자체 프로토타입)',
+      tags: ['웹 프로토타입', 'HTML · CSS · JS', '무가입'],
+      desc: '판매자가 링크 하나를 보내면 구매자가 회원가입 없이 견적 확인·조건 합의·계약까지 가는 웹 프로토타입입니다. 폼(form) 대신 링크 하나로 실행까지 붙는 흐름을 실험했고, 조건 합의를 문서처럼 남기는 데 초점을 맞췄습니다. 현재 내부 파일럿 단계이며, 실제 계약에 쓸 수 있게 다듬고 있습니다.',
+      facts: [['형태', '웹 프로토타입 (HTML/CSS/JS)'], ['흐름', '링크 → 견적 → 조건 합의 → 계약'], ['포커스', '가입 없는 조건 합의'], ['상태', '내부 파일럿']]
     },
-    banner: {
-      title: '외벽 현수막 언롤 3D',
-      tags: ['3D', 'FOOH', '실사 합성', '고객사 비공개'],
-      desc: '실제 건물 외벽 사진 위에 3D 현수막이 원통형으로 말려 있다가 아래로 풀려 내려오는 장면을 합성했습니다. 프리뷰 v20까지 반복하며 카메라 각도, 하늘의 반투명 처리, 스포트라이트 이동을 맞췄습니다. 고객사 요청으로 브랜드와 완성본은 이름을 밝히지 않습니다.',
-      facts: [['포맷', '15초 세로'], ['방식', '실사 합성 · 언롤'], ['반복', '프리뷰 v20'], ['공개', '고객사 비공개']]
+    auto: {
+      title: '정기 점검 · 리포트 자동화',
+      tags: ['자동화', '스케줄 실행', '요약 보고'],
+      desc: '정해진 시각에 상태를 확인하고, 이상이 있으면 다시 확인한 뒤 요약 보고를 남기는 자동화 도구입니다. 스케줄 실행과 로그, 요약을 한 흐름으로 묶어 사람이 매번 들여다보지 않아도 되는 구조로 만들었습니다.',
+      facts: [['방식', '스케줄 실행'], ['구성', '상태 확인 · 재확인 · 요약 보고'], ['특징', '실패 지점을 다음 회차에 이어서 확인'], ['형태', '자동화 워크플로']]
     },
     site: {
-      title: 'TREXT 웹사이트 — 지금 보고 계신 페이지',
-      tags: ['웹', '반응형', 'HTML/CSS/JS', 'GitHub Pages'],
-      desc: '빌드 도구 없이 직접 작성했습니다. iOS 시트 트랜지션, 스크롤 리빌, 스프링 이징, 세그먼트 인디케이터를 외부 라이브러리 없이 구현했고 prefers-reduced-motion과 키보드 탐색을 지원합니다. GitHub Pages에 정적으로 배포되어 서버 비용이 들지 않습니다.',
-      facts: [['제작', 'HTML · CSS · JS'], ['배포', 'GitHub Pages'], ['접근성', 'reduced-motion 대응'], ['라이브러리', '외부 0개']]
+      title: 'TREXT 공식 사이트 — 지금 보고 계신 페이지',
+      tags: ['HTML · CSS · JS', '반응형', 'GitHub Pages'],
+      desc: '외부 라이브러리 없이 직접 설계하고 구현했습니다. 플로팅 유리 캡슐 내비게이션, 스크롤 리빌, iOS 스타일 바텀 시트, 라이트·다크 대응, prefers-reduced-motion과 키보드 탐색을 지원합니다. GitHub Pages에 정적으로 배포되어 서버 비용이 들지 않습니다.',
+      facts: [['제작', 'HTML · CSS · JS'], ['배포', 'GitHub Pages'], ['외부 라이브러리', '0개'], ['접근성', '키보드 · reduced-motion 대응']]
     }
   };
 
@@ -259,22 +271,20 @@
       var html = '';
       html += '<h2 class="sheet-title" id="sheetTitle">' + d.title + '</h2>';
       html += '<div class="sheet-meta">' + d.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
-      if (d.yt) {
-        html += '<div class="sheet-media" data-yt="' + d.yt + '">' +
-          '<button type="button" class="sheet-play" aria-label="' + d.title.replace(/"/g, '') + ' 재생">' +
-          '<img src="' + d.poster + '" alt="" width="720" height="1280">' +
-          '<span class="sheet-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.6 18.6 12 8.4 18.4Z"/></svg></span>' +
-          '<span class="sheet-play-txt">눌러서 재생</span></button></div>';
+      if (d.media) {
+        html += '<div class="sheet-media' + (d.media.portrait ? ' is-portrait' : '') + '"><img src="' + d.media.src + '" alt="' + (d.media.alt || '') + '"></div>';
+      }
+      if (d.more && d.more.length) {
+        html += '<div class="sheet-more">' + d.more.map(function (m) {
+          return '<figure' + (m.portrait ? ' class="is-portrait"' : '') + '><img src="' + m.src + '" alt="' + (m.alt || '') + '" loading="lazy"></figure>';
+        }).join('') + '</div>';
       }
       html += '<p class="sheet-desc">' + d.desc + '</p>';
       html += '<dl class="sheet-facts">' + d.facts.map(function (f) {
         return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>';
       }).join('') + '</dl>';
       html += '<div class="sheet-actions">';
-      if (d.yt) {
-        html += '<a class="btn" href="https://www.youtube.com/shorts/' + d.yt + '" target="_blank" rel="noopener">유튜브에서 보기</a>';
-      }
-      html += '<a class="btn btn-ghost" href="#quote" data-close>같은 방식으로 견적 받기</a>';
+      html += '<a class="btn" href="#contact" data-close>이런 작업 문의하기</a>';
       html += '</div>';
       body.innerHTML = html;
       body.scrollTop = 0;
@@ -297,8 +307,6 @@
       if (rootEl.hidden) return;
       rootEl.classList.remove('open');
       document.body.style.overflow = prevOverflow;
-      var f = $('iframe', body);
-      if (f) f.removeAttribute('src');
       window.setTimeout(function () {
         if (!rootEl.classList.contains('open')) {
           rootEl.hidden = true;
@@ -320,21 +328,7 @@
             target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
           }, reduceMotion.matches ? 0 : 300);
         }
-        return;
       }
-      var btn = e.target.closest && e.target.closest('.sheet-play');
-      if (!btn) return;
-      var wrap = btn.parentNode;
-      var id = wrap.getAttribute('data-yt');
-      if (!id) return;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
-      f.title = 'TREXT 작업 영상';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.allowFullscreen = true;
-      wrap.classList.add('playing');
-      wrap.innerHTML = '';
-      wrap.appendChild(f);
     });
 
     $$('#workGrid .work').forEach(function (card) {
@@ -349,7 +343,6 @@
       if (e.key === 'Escape' && !rootEl.hidden) close();
     });
 
-    /* 드래그로 닫기 */
     if (grab) {
       var startY = 0, dy = 0, dragging = false;
       grab.addEventListener('pointerdown', function (e) {
@@ -374,116 +367,107 @@
     }
   })();
 
-  /* ── 무가입 견적 폼 ───────────────────────────────────────────────── */
-  (function quote() {
-    var form = $('#quoteForm');
+  /* ── 간편 문의 폼 ─────────────────────────────────────────────────── */
+  (function contact() {
+    var form = $('#contactForm');
     if (!form) return;
-    var kindWrap = $('#kindPills');
-    var pills = $$('.pill', kindWrap);
-    var kind = pills.length ? pills[0].dataset.kind : '3D · FOOH 옥외광고';
-    var fName = $('#fName'), fEmail = $('#fEmail'), fBrief = $('#fBrief'),
-        fDue = $('#fDue'), fBudget = $('#fBudget'), fRef = $('#fRef');
-    var err = $('#formErr');
-    var pvTitle = $('#pvTitle'), pvName = $('#pvName'), pvEmail = $('#pvEmail'),
-        pvDue = $('#pvDue'), pvBudget = $('#pvBudget'), pvBrief = $('#pvBrief');
+    var pills = $$('#typePills .pill');
+    var type = pills.length ? pills[0].dataset.type : '3D 광고 · 제품 시각화';
+    var fName = $('#cName'), fContact = $('#cContact'), fMsg = $('#cMsg');
+    var err = $('#formErr'), status = $('#formStatus');
+    var pvType = $('#pvType'), pvName = $('#pvName'), pvContact = $('#pvContact'), pvMsg = $('#pvMsg');
 
-    function fmtDate(v) {
-      if (!v) return '—';
-      var d = new Date(v + 'T00:00:00');
-      if (isNaN(d)) return v;
-      return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
-    }
     function sync() {
-      pvTitle.textContent = kind;
+      pvType.textContent = type;
       pvName.textContent = fName.value.trim() || '—';
-      pvEmail.textContent = fEmail.value.trim() || '—';
-      pvDue.textContent = fmtDate(fDue.value);
-      pvBudget.textContent = fBudget.value;
-      pvBrief.textContent = fBrief.value.trim() || '원하는 결과물을 적어주시면 여기에 정리됩니다.';
+      pvContact.textContent = fContact.value.trim() || '—';
+      pvMsg.textContent = fMsg.value.trim() || '간단한 내용을 적어 주시면 여기에 정리됩니다.';
     }
     pills.forEach(function (p) {
       p.addEventListener('click', function () {
         pills.forEach(function (x) { x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
-        kind = p.dataset.kind;
+        type = p.dataset.type;
         sync();
       });
     });
-    [fName, fEmail, fBrief, fDue, fBudget, fRef].forEach(function (el) {
-      el.addEventListener('input', sync);
-      el.addEventListener('change', sync);
+    [fName, fContact, fMsg].forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (el === fContact && fContact.classList.contains('invalid') && fContact.value.trim().length >= 3) {
+          fContact.classList.remove('invalid');
+          err.hidden = true;
+        }
+        if (status.textContent) status.textContent = '';
+        sync();
+      });
     });
 
     function message() {
       var lines = [
-        'TREXT 견적 요청',
+        'TREXT 문의',
         '',
-        '작업 종류: ' + kind,
-        '이름/상호: ' + (fName.value.trim() || '(미기재)'),
-        '회신 이메일: ' + fEmail.value.trim(),
-        '희망 납기: ' + (fDue.value || '미정'),
-        '예산: ' + fBudget.value
+        '프로젝트 유형: ' + type,
+        '이름 / 소속: ' + (fName.value.trim() || '(미기재)'),
+        '연락처: ' + fContact.value.trim(),
+        '',
+        '[간단한 내용]',
+        fMsg.value.trim() || '(미기재)'
       ];
-      if (fRef.value.trim()) lines.push('참고 링크: ' + fRef.value.trim());
-      lines.push('', '[원하는 결과물]', fBrief.value.trim() || '(미기재)');
       return lines.join('\n');
     }
     function validate() {
-      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim());
-      fEmail.classList.toggle('invalid', !ok);
+      var v = fContact.value.trim();
+      var ok = v.length >= 3 && (EMAIL_RE.test(v) || !v.includes('@'));
+      fContact.classList.toggle('invalid', !ok);
       err.hidden = ok;
-      if (!ok) fEmail.focus();
+      err.textContent = ok ? '' : (v.includes('@') ? '이메일 주소를 확인해 주세요.' : '연락처(이메일 또는 카톡 ID)를 적어 주세요.');
+      if (!ok) fContact.focus();
       return ok;
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) return;
-      var subject = '[TREXT 견적] ' + kind + ' — ' + (fName.value.trim() || '문의');
-      window.location.href = 'mailto:trext.official@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
-    });
-    fEmail.addEventListener('input', function () {
-      if (fEmail.classList.contains('invalid') && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim())) {
-        fEmail.classList.remove('invalid'); err.hidden = true;
-      }
+      var subject = '[TREXT 문의] ' + type + ' — ' + (fName.value.trim() || '문의');
+      status.textContent = '메일 앱을 열었습니다. 열리지 않으면 이메일을 복사해 보내 주세요.';
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
     });
 
-    var copyBtn = $('#copyBtn');
-    copyBtn.addEventListener('click', function () {
-      if (!validate()) return;
-      var text = message();
-      var done = function () {
-        var old = copyBtn.textContent;
-        copyBtn.textContent = '복사됨';
-        copyBtn.disabled = true;
-        window.setTimeout(function () { copyBtn.textContent = old; copyBtn.disabled = false; }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else {
-        fallback();
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-    });
+    var copyBtn = $('#copyMsgBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (!validate()) return;
+        copyText(message()).then(function () {
+          var old = copyBtn.textContent;
+          copyBtn.textContent = '복사됨';
+          copyBtn.disabled = true;
+          status.textContent = '보낼 내용을 복사했습니다. 이메일이나 메신저에 붙여넣어 보내 주세요.';
+          window.setTimeout(function () { copyBtn.textContent = old; copyBtn.disabled = false; }, 1600);
+        }, function () {
+          status.textContent = '복사가 막혔습니다. 아래 이메일 주소로 직접 보내 주세요.';
+        });
+      });
+    }
+
+    var copyEmailBtn = $('#copyEmailBtn');
+    var copyEmailState = $('#copyEmailState');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', function () {
+        copyText(EMAIL).then(function () {
+          copyEmailState.textContent = '복사됨';
+          window.setTimeout(function () { copyEmailState.textContent = '복사'; }, 1600);
+        }, function () {
+          copyEmailState.textContent = '복사 실패';
+          window.setTimeout(function () { copyEmailState.textContent = '복사'; }, 1600);
+        });
+      });
+    }
 
     sync();
   })();
 
   /* ── 이미지 폴백 ──────────────────────────────────────────────────── */
   (function imgFallback() {
-    $$('img[src*=".jpg"]').forEach(function (img) {
-      img.addEventListener('error', function () {
-        img.style.visibility = 'hidden';
-      });
+    $$('img').forEach(function (img) {
+      img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
     });
   })();
 })();

@@ -313,7 +313,7 @@ html[data-theme="light"] .theme-btn .i-moon{display:none;}
   transform-style:preserve-3d;
 }
 .hero-frame > img{
-  width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 50%;
+  width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 50%;
   transition:transform 1.4s var(--ease);
 }
 .hero-frame:hover > img{transform:scale(1.035);}

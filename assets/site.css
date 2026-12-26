@@ -712,7 +712,7 @@ input.invalid{border-color:#ff453a;box-shadow:0 0 0 4px rgba(255,69,58,.2);}
 
 .noscript{padding:24px 0 48px;font-size:14px;color:var(--ink-2);}
 
-/* ── SHEET (iOS bottom sheet) ─────────────────────────────────────────── */
+/* ── SHEET (bottom sheet) ─────────────────────────────────────────── */
 .sheet-root{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;}
 .sheet-root[hidden]{display:none;}
 .sheet-backdrop{

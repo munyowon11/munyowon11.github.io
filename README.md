@@ -9,7 +9,7 @@ GitHub Pages로 정적 배포합니다. 빌드 단계 없음 — 파일을 그�
 index.html          페이지 전체 (한국어, 단일 페이지)
 404.html            없는 주소 안내
 assets/site.css     디자인 시스템 · 단색 매트 + 리퀴드 글래스 · 라이트/다크 · 반응형
-assets/site.js      테마·리빌·패럴랙스·틸트·세그먼트 필터·iOS 시트·문의 폼
+assets/site.js      테마·리빌·패럴랙스·틸트·세그먼트 필터·바텀 시트·문의 폼
 assets/fonts/       Pretendard 서브셋(woff, 400/600/700)
 assets/work-*.jpg   작업 스틸 (대학 캡스톤 광고 3D 옥외광고 · AURA 3D 제품 광고)
 assets/work-money-check*.png  구독 누수 계산기 화면

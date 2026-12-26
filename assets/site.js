@@ -213,45 +213,45 @@
   /* ── 작업 상세 시트 ───────────────────────────────────────────────── */
   var WORKS = {
     capstone: {
-      title: '대학 캡스톤 광고 — 3D 옥외광고 아웃소싱',
-      tags: ['Blender', '3D 옥외광고', '대학 캡스톤 광고'],
-      media: { src: 'assets/work-capstone-3d.jpg', alt: '건물 외벽에 3D 포스터가 펼쳐진 3D 옥외광고 스틸' },
-      more: [{ src: 'assets/work-capstone-3d-b.jpg', alt: '건물 외벽 3D 광고의 다른 컷' }],
-      desc: '대학 캡스톤 광고 의뢰로 진행한 Blender 3D 아웃소싱 제작입니다. 컨셉 정리부터 모델링, 라이팅, 렌더링, 최종 광고 컷 납품까지 직접 맡았습니다. 실제 건물 외벽 사진 위에 포스터형 3D 오브젝트가 펼쳐지는 장면을 합성해, 지나가는 사람의 시선을 끄는 옥외광고 연출로 완성했습니다. 고객사와 문구는 공개하지 않으며, 이미지는 문구만 블러 처리한 스틸입니다.',
-      facts: [['역할', '3D 제작 아웃소싱'], ['도구', 'Blender'], ['범위', '컨셉 → 모델링 → 라이팅 → 렌더링 → 광고 컷'], ['공개', '문구 블러 처리']]
+      title: '건물 외벽에 펼쳐지는 3D 포스터',
+      tags: ['의뢰받은 작업', '3D 옥외광고'],
+      media: { src: 'assets/work-capstone-3d.jpg', alt: '건물 외벽에 3D 포스터가 펼쳐진 옥외광고 화면' },
+      more: [{ src: 'assets/work-capstone-3d-b.jpg', alt: '건물 외벽 3D 광고의 다른 장면' }],
+      desc: '대학 캡스톤 광고를 의뢰받아 만들었습니다. 실제 건물 사진 위에 3D 포스터가 펼쳐지는 장면입니다. 사진과 따로 놀면 바로 티가 나서 각도와 빛을 맞추는 데 공을 들였습니다. 의뢰하신 분의 이름은 밝히지 않고, 사진 속 글자도 흐리게 가렸습니다.',
+      facts: [['맡은 일', '기획부터 완성까지'], ['쓴 도구', 'Blender']]
     },
     aura: {
-      title: 'AURA — 3D 제품 광고 콘셉트',
-      tags: ['Blender', '제품 시각화', '렌더 · 자막 · 사운드'],
-      media: { src: 'assets/work-aura.jpg', alt: '블렌더로 렌더링한 유리병 제품 컷' },
-      desc: '자체 기획한 3D 제품 광고 콘셉트입니다. 유리병의 굴절과 액체의 반사, 라벨까지 블렌더로 모델링·렌더링하고 자막과 사운드 디자인을 얹었습니다. 제품 사진 한 장 없이 렌더만으로 광고 컷을 만드는 과정을 담았습니다.',
-      facts: [['역할', '기획 · 모델링 · 렌더링'], ['도구', 'Blender'], ['구성', '제품 컷 · 자막 · 사운드'], ['방식', '자체 기획 콘셉트']]
+      title: '제품 사진 없이 만든 유리병 광고',
+      tags: ['직접 기획', '3D 제품'],
+      media: { src: 'assets/work-aura.jpg', alt: '3D로 만든 유리병 제품 사진' },
+      desc: '제품 사진 한 장 없이 3D만으로 만든 광고입니다. 유리에 비치는 빛, 병 속 액체, 라벨까지 전부 3D로 만들고 자막과 소리를 넣었습니다. 의뢰받은 광고가 아니라 직접 기획한 작업입니다.',
+      facts: [['맡은 일', '기획부터 소리까지'], ['쓴 도구', 'Blender']]
     },
     money: {
-      title: '구독 누수 계산기 — 앱인토스 미니앱',
-      tags: ['앱인토스 미니앱', 'LLM 활용 구현', '3탭'],
-      media: { src: 'assets/work-money-check.png', alt: '구독 누수 계산기 화면 — 한 번에 한 항목씩 묻는 카드', portrait: true },
+      title: '구독 누수 계산기',
+      tags: ['앱인토스 미니앱', '앱'],
+      media: { src: 'assets/work-money-check.png', alt: '구독 누수 계산기 화면. 구독을 하나씩 물어보는 카드', portrait: true },
       more: [{ src: 'assets/work-money-check-result.png', alt: '구독 누수 계산기 결과 화면', portrait: true }],
-      desc: '로그인도 개인정보 수집도 없이, 한 번에 한 항목씩 묻는 카드로 구독 새는 돈을 정리하는 30초 체크입니다. OTT·음악·멤버십 9종을 "자주 씀 / 가끔 씀 / 거의 안 씀"으로 고르면 월 누수액을 계산합니다. 0% 할부 vs 즉시할인 비교, 시간당 진짜 몸값 계산 탭도 함께 담았습니다.',
-      facts: [['플랫폼', '앱인토스 미니앱'], ['구성', '3탭 · 한 번에 한 항목'], ['원칙', '로그인·개인정보 수집 없음'], ['저장', '입력값은 기기에만 저장']]
+      desc: '안 쓰는 구독에 매달 얼마가 나가는지 알려주는 앱입니다. 한꺼번에 물으면 번거로워서 한 화면에 하나씩만 묻습니다. 로그인은 없고, 적은 금액은 휴대폰에만 저장됩니다. 할부와 할인 비교, 시간당 수입 계산도 들어 있습니다.',
+      facts: [['걸리는 시간', '30초'], ['로그인', '없음']]
     },
     trust: {
-      title: '무가입 견적 · 계약 링크 (자체 프로토타입)',
-      tags: ['웹 프로토타입', 'HTML · CSS · JS', '무가입'],
-      desc: '판매자가 링크 하나를 보내면 구매자가 회원가입 없이 견적 확인·조건 합의·계약까지 가는 웹 프로토타입입니다. 폼(form) 대신 링크 하나로 실행까지 붙는 흐름을 실험했고, 조건 합의를 문서처럼 남기는 데 초점을 맞췄습니다. 현재 내부 파일럿 단계이며, 실제 계약에 쓸 수 있게 다듬고 있습니다.',
-      facts: [['형태', '웹 프로토타입 (HTML/CSS/JS)'], ['흐름', '링크 → 견적 → 조건 합의 → 계약'], ['포커스', '가입 없는 조건 합의'], ['상태', '내부 파일럿']]
+      title: '가입 없이 견적을 주고받는 링크',
+      tags: ['웹', '시험판'],
+      desc: '판매자가 링크를 보내면 구매자가 가입 없이 금액과 조건을 확인하고 계약까지 진행하는 웹입니다. 말로만 정하면 나중에 기억이 달라질 수 있어서, 합의한 내용이 글로 남습니다. 아직 시험판이고, 실제 계약에 쓸 수 있게 고치고 있습니다.',
+      facts: [['순서', '링크, 견적, 조건, 계약'], ['현재 상태', '시험 중']]
     },
     auto: {
-      title: '정기 점검 · 리포트 자동화',
-      tags: ['자동화', '스케줄 실행', '요약 보고'],
-      desc: '정해진 시각에 상태를 확인하고, 이상이 있으면 다시 확인한 뒤 요약 보고를 남기는 자동화 도구입니다. 스케줄 실행과 로그, 요약을 한 흐름으로 묶어 사람이 매번 들여다보지 않아도 되는 구조로 만들었습니다.',
-      facts: [['방식', '스케줄 실행'], ['구성', '상태 확인 · 재확인 · 요약 보고'], ['특징', '실패 지점을 다음 회차에 이어서 확인'], ['형태', '자동화 워크플로']]
+      title: '정해진 시간에 돌아가는 점검 프로그램',
+      tags: ['업무 자동화'],
+      desc: '정해진 시간마다 상태를 확인하고, 이상이 있으면 다시 확인한 뒤 결과를 정리합니다. 실패한 부분은 다음 차례에 이어서 확인합니다. 매번 직접 확인하시던 일이 있다면 이런 방식으로 줄일 수 있습니다.',
+      facts: [['하는 일', '확인, 재확인, 정리'], ['실행', '정해진 시간마다']]
     },
     site: {
-      title: 'TREXT 공식 사이트 — 지금 보고 계신 페이지',
-      tags: ['HTML · CSS · JS', '반응형', 'GitHub Pages'],
-      desc: '외부 라이브러리 없이 직접 설계하고 구현했습니다. 플로팅 유리 캡슐 내비게이션, 스크롤 리빌, 아래에서 올라오는 바텀 시트, 라이트·다크 대응, prefers-reduced-motion과 키보드 탐색을 지원합니다. GitHub Pages에 정적으로 배포되어 서버 비용이 들지 않습니다.',
-      facts: [['제작', 'HTML · CSS · JS'], ['배포', 'GitHub Pages'], ['외부 라이브러리', '0개'], ['접근성', '키보드 · reduced-motion 대응']]
+      title: '지금 보시는 사이트',
+      tags: ['웹', '홈페이지'],
+      desc: '외부 라이브러리 없이 직접 만들어서, 다른 서비스가 바뀌어도 영향을 덜 받습니다. 메일 앱이 없으면 문의 내용을 복사해 보내실 수 있습니다. 서버비는 들지 않습니다.',
+      facts: [['화면', '휴대폰, 태블릿, 컴퓨터'], ['서버비', '없음']]
     }
   };
 
@@ -372,7 +372,7 @@
     var form = $('#contactForm');
     if (!form) return;
     var pills = $$('#typePills .pill');
-    var type = pills.length ? pills[0].dataset.type : '3D 광고 · 제품 시각화';
+    var type = pills.length ? pills[0].dataset.type : '3D 광고, 제품 영상';
     var fName = $('#cName'), fContact = $('#cContact'), fMsg = $('#cMsg');
     var err = $('#formErr'), status = $('#formStatus');
     var pvType = $('#pvType'), pvName = $('#pvName'), pvContact = $('#pvContact'), pvMsg = $('#pvMsg');
@@ -381,7 +381,7 @@
       pvType.textContent = type;
       pvName.textContent = fName.value.trim() || '—';
       pvContact.textContent = fContact.value.trim() || '—';
-      pvMsg.textContent = fMsg.value.trim() || '간단한 내용을 적어 주시면 여기에 정리됩니다.';
+      pvMsg.textContent = fMsg.value.trim() || '적으신 내용이 여기에 보입니다.';
     }
     pills.forEach(function (p) {
       p.addEventListener('click', function () {
@@ -405,11 +405,11 @@
       var lines = [
         'TREXT 문의',
         '',
-        '프로젝트 유형: ' + type,
-        '이름 / 소속: ' + (fName.value.trim() || '(미기재)'),
+        '작업 종류: ' + type,
+        '이름 또는 회사: ' + (fName.value.trim() || '(미기재)'),
         '연락처: ' + fContact.value.trim(),
         '',
-        '[간단한 내용]',
+        '[필요한 작업]',
         fMsg.value.trim() || '(미기재)'
       ];
       return lines.join('\n');
@@ -419,14 +419,14 @@
       var ok = v.length >= 3 && (EMAIL_RE.test(v) || !v.includes('@'));
       fContact.classList.toggle('invalid', !ok);
       err.hidden = ok;
-      err.textContent = ok ? '' : (v.includes('@') ? '이메일 주소를 확인해 주세요.' : '연락처(이메일 또는 카톡 ID)를 적어 주세요.');
+      err.textContent = ok ? '' : (v.includes('@') ? '이메일 주소를 확인해 주세요.' : '이메일 또는 카톡 아이디를 적어 주세요.');
       if (!ok) fContact.focus();
       return ok;
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) return;
-      var subject = '[TREXT 문의] ' + type + ' — ' + (fName.value.trim() || '문의');
+      var subject = '[TREXT 문의] ' + type + ', ' + (fName.value.trim() || '문의');
       status.textContent = '메일 앱을 열었습니다. 열리지 않으면 이메일을 복사해 보내 주세요.';
       window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
     });
@@ -439,7 +439,7 @@
           var old = copyBtn.textContent;
           copyBtn.textContent = '복사됨';
           copyBtn.disabled = true;
-          status.textContent = '보낼 내용을 복사했습니다. 이메일이나 메신저에 붙여넣어 보내 주세요.';
+          status.textContent = '보낼 내용을 복사했습니다. 메일이나 메신저에 붙여 넣어 보내 주세요.';
           window.setTimeout(function () { copyBtn.textContent = old; copyBtn.disabled = false; }, 1600);
         }, function () {
           status.textContent = '복사가 막혔습니다. 아래 이메일 주소로 직접 보내 주세요.';
